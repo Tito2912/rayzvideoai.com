@@ -5,6 +5,7 @@ import { getAllDocMetas, getDocMetaByRouteSegments, getPostByRouteSegments } fro
 import { buildArticleJsonLd, buildBreadcrumbJsonLd } from '@/lib/schema';
 import { SITE } from '@/lib/site';
 import { buildAlternates, getOpenGraphImage, getOpenGraphType, parseRobots } from '@/lib/seo';
+import { pageTitle } from '@/lib/title';
 
 export async function generateMetadata(): Promise<Metadata> {
   const meta = await getDocMetaByRouteSegments([]);
@@ -18,7 +19,7 @@ export async function generateMetadata(): Promise<Metadata> {
     lowerTitle.includes(SITE.brandName.toLowerCase()) || lowerTitle.includes(SITE.domain.toLowerCase());
 
   return {
-    title: isAlreadyBranded ? { absolute: meta.title } : meta.title,
+    title: pageTitle(meta.title, isAlreadyBranded),
     description: meta.description,
     alternates: buildAlternates(meta, all),
     robots: parseRobots(meta.robots),
