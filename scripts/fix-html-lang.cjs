@@ -4,6 +4,8 @@
  * scripts/fix-html-lang.cjs
  * After `next build` (static export), all HTML files have lang="fr" from layout.tsx.
  * This script patches each file in out/ to use the correct lang based on its path.
+ * Next exports the language home pages as `en.html`, `es.html` and `de.html` at the root
+ * of out/ (next to the `en/`, `es/`, `de/` folders), so those names must be matched too.
  */
 
 const fsp = require('node:fs/promises');
@@ -16,7 +18,11 @@ const LANG_PREFIXES = ['en', 'es', 'de'];
 function langFromRelativePath(rel) {
   const normalized = rel.replace(/\\/g, '/');
   for (const lang of LANG_PREFIXES) {
-    if (normalized === `${lang}/index.html` || normalized.startsWith(`${lang}/`)) {
+    if (
+      normalized === `${lang}.html` ||
+      normalized === `${lang}/index.html` ||
+      normalized.startsWith(`${lang}/`)
+    ) {
       return lang;
     }
   }

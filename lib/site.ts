@@ -190,7 +190,7 @@ export function prefixPath(lang: Lang): string {
 }
 
 export function homePath(lang: Lang): string {
-  return lang === 'fr' ? '/' : `${prefixPath(lang)}/`;
+  return lang === 'fr' ? '/' : prefixPath(lang);
 }
 
 export function blogIndexPath(lang: Lang): string {
@@ -279,9 +279,9 @@ function translationKeyFromPath(pathname: string): TranslationKey | null {
 const ROUTE_BY_KEY: Record<TranslationKey, Record<Lang, string>> = {
   home: {
     fr: '/',
-    en: '/en/',
-    es: '/es/',
-    de: '/de/',
+    en: '/en',
+    es: '/es',
+    de: '/de',
   },
   blog_index: {
     fr: '/blog',
