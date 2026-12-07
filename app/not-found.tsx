@@ -8,7 +8,7 @@ export default function NotFoundPage() {
   const pathname = usePathname() ?? '/';
   const lang = getLangFromPathname(pathname);
   const t = UI_TRANSLATIONS[lang];
-  const homeHref = lang === 'fr' ? '/' : `${prefixPath(lang)}/`;
+  const homeHref = lang === 'fr' ? '/' : prefixPath(lang);
 
   return (
     <div className="stack">

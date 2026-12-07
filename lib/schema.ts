@@ -37,7 +37,7 @@ export function buildArticleJsonLd(post: Post) {
 export function buildBreadcrumbJsonLd(post: Post) {
   const url = new URL(post.canonical ?? `/${post.slug}`, BASE_URL).toString();
   const t = UI_TRANSLATIONS[normalizeLang(post.lang)];
-  const homeLang = post.lang && post.lang !== 'fr' ? `${BASE_URL}/${post.lang}/` : BASE_URL;
+  const homeLang = post.lang && post.lang !== 'fr' ? `${BASE_URL}/${post.lang}` : BASE_URL;
 
   return {
     '@context': 'https://schema.org',
