@@ -5,7 +5,7 @@
   ga4Id: 'G-T5NE017KTW',
   affiliateLinks: {
     pictory: 'https://pictory.ai?fpr=tony53',
-    akool: 'https://akool.com/?via=rayzvideoai',
+    akool: 'https://akool.com/?via=rayzideoai',
     heygen: 'https://www.heygen.com/?sid=rewardful&via=rayzvideoai',
     invideo: 'https://invideo.sjv.io/3JrYry',
   },
