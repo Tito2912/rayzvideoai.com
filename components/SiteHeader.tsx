@@ -51,9 +51,6 @@ export function SiteHeader() {
             <a className="aff-link" href={SITE.affiliateLinks.akool} rel="sponsored noopener noreferrer" target="_blank">
               Akool
             </a>
-            <a className="aff-link" href={SITE.affiliateLinks.heygen} rel="sponsored noopener noreferrer" target="_blank">
-              HeyGen
-            </a>
             <a className="aff-link" href={SITE.affiliateLinks.invideo} rel="sponsored noopener noreferrer" target="_blank">
               InVideo
             </a>

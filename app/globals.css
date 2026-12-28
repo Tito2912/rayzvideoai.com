@@ -143,3 +143,11 @@ pre{overflow:auto;padding:12px;border:1px solid var(--border);border-radius:14px
   .blog-two .card>img{grid-column:auto;grid-row:auto;height:auto}
   .blog-two .card>:not(img){grid-column:auto}
 }
+/* petits écrans */
+:where(img, video) { max-width: 100%; height: auto; }
+.grid > *, .stack > * { min-width: 0; }
+main pre { max-width: 100%; overflow-x: auto; }
+main, footer { overflow-wrap: anywhere; }
+main table { overflow-wrap: normal; }
+@media (max-width: 480px) { .cookie-actions { flex-wrap: wrap; } main h1 { hyphens: auto; } }
+@media (max-width: 680px) { main table { display: block; max-width: 100%; overflow-x: auto; } .hero-media { min-height: 0; } .cookie-banner { flex-wrap: wrap; } }
