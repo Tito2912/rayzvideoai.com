@@ -89,6 +89,16 @@ a:hover{text-decoration:underline}
 /* Base content styling (MDX HTML) */
 img,video,iframe{max-width:100%;height:auto;border-radius:14px}
 iframe{border:0;background:#000}
+.video-au-clic{position:relative;width:100%;aspect-ratio:16/9}
+.video-au-clic :is(button,iframe){position:absolute;inset:0;width:100%;height:100%;border-radius:14px}
+.video-au-clic button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:0;border:1px solid var(--border);background:var(--card);color:white;font:inherit;line-height:1.3;cursor:pointer}
+.video-au-clic img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.video-au-clic svg{position:relative;color:var(--link)}
+.video-au-clic button:hover svg{color:white}
+.video-au-clic span{position:relative;width:100%;padding:6px 10px;background:var(--card);border-radius:0 0 14px 14px}
+.video-au-clic img + svg{position:absolute;top:13%;transform:translateY(-50%);height:22%;max-height:64px;width:auto}
+.video-au-clic img ~ span{position:absolute;bottom:0}
+.video-au-clic :focus-visible{outline:3px solid var(--link);outline-offset:3px}
 table{width:100%;border-collapse:collapse;border:1px solid var(--border);border-radius:14px;overflow:hidden}
 th,td{border-bottom:1px solid var(--border);padding:10px;vertical-align:top}
 th{background:rgba(255,255,255,.04);text-align:left}
