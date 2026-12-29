@@ -117,7 +117,9 @@ pre{overflow:auto;padding:12px;border:1px solid var(--border);border-radius:14px
 /* Cookie banner */
 .cookie-banner{position:fixed;left:16px;right:16px;bottom:16px;border:1px solid var(--border);background:rgba(11,16,34,.95);backdrop-filter:saturate(1.2) blur(10px);border-radius:16px;padding:14px;box-shadow:var(--shadow);display:flex;gap:14px;align-items:center;justify-content:space-between;z-index:50}
 .cookie-banner p{margin:0;color:var(--muted);font-size:14px}
-.cookie-actions{display:flex;gap:10px;flex-wrap:wrap}
+.cookie-actions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;flex:none;max-width:100%}
+.cookie-actions .btn-primary{min-height:44px;margin:0;overflow-wrap:anywhere}
+.cookie-actions .btn-primary:focus-visible{outline:2px solid var(--fg);outline-offset:2px}
 .cookie-banner.hidden{display:none}
 
 /* Home: tools cards */
@@ -149,5 +151,5 @@ pre{overflow:auto;padding:12px;border:1px solid var(--border);border-radius:14px
 main pre { max-width: 100%; overflow-x: auto; }
 main, footer { overflow-wrap: anywhere; }
 main table { overflow-wrap: normal; }
-@media (max-width: 480px) { .cookie-actions { flex-wrap: wrap; } main h1 { hyphens: auto; } }
-@media (max-width: 680px) { main table { display: block; max-width: 100%; overflow-x: auto; } .hero-media { min-height: 0; } .cookie-banner { flex-wrap: wrap; } }
+@media (max-width: 480px) { main h1 { hyphens: auto; } }
+@media (max-width: 680px) { main table { display: block; max-width: 100%; overflow-x: auto; } .hero-media { min-height: 0; } .cookie-banner { flex-wrap: wrap; } .cookie-actions { width:100%; } }
